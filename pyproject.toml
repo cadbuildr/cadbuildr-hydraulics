@@ -1,0 +1,39 @@
+[project]
+name = "cadbuildr-hydraulics"
+version = "0.1.0"
+description = "Hydraulic fluid power for CADbuildr: SAE J1926 / ISO 6149 / ISO 1179 / NPTF ports, ISO 8434-1 24 deg cone, ORFS and JIC tube fittings, EN 10305-4 tube and EN 853 / SAE J517 hose assemblies, ISO 6020-2 / ISO 6022 cylinders, ISO 4401 manifolds and valve keep-outs, power-unit pieces, pressure / velocity / buckling checks"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.4.0",
+    "cadbuildr-stdlib>=0.5.0,<0.6.0",
+]
+
+# Library discovery (cadbuildr.foundation.library): id = import root.
+[project.entry-points."cadbuildr.libraries"]
+hydraulics = "cadbuildr.hydraulics"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
